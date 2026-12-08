@@ -234,7 +234,8 @@ Thus the server sees the close also while Julia thread 1 is busy and cannot fire
 `on_close` runs on the thread of the task.
 """
 function watch_close(on_close, http::HTTP.Stream)
-    # `h2_conn`, `tracked` and `conn` are internal fields of HTTP.jl 2.8 and 2.9.
+    # `h2_conn`, `tracked` and `conn` are internal fields of HTTP.jl. The compat of HTTP
+    # stops at the last minor version that has them (2.17); check them before you raise it.
     http.h2_conn === nothing || return nothing
     conn = http.tracked.conn
     conn isa HTTP.TCP.Conn || return nothing
